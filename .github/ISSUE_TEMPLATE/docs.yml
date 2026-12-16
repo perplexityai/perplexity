@@ -1,0 +1,21 @@
+name: Docs issue
+description: Something is missing, unclear, or wrong in these docs.
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Don't share sign-in details, session links, private paths or URLs, or raw diagnostic output.
+  - type: input
+    id: page
+    attributes:
+      label: Page or command
+      placeholder: docs/harness/devices.md, or perplexity computer exec
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What's missing, unclear, or wrong, and what you expected to find.
+    validations:
+      required: true

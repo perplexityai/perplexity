@@ -1,0 +1,21 @@
+name: Feature request
+description: You'd like the CLI to do something new.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Don't share sign-in details, session links, private paths or URLs, or raw diagnostic output.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you're trying to do
+      description: The task or workflow, and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help
+      description: The command, flag, or behavior you'd like, and any workaround you use now.
+    validations:
+      required: true

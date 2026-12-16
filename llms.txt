@@ -1,0 +1,60 @@
+# Perplexity CLI
+
+> Documentation for the Perplexity CLI (`perplexity`), which runs Perplexity Computer sessions from a terminal, scripts, and CI. It signs in with a Perplexity account and uses Computer credits. It isn't the [Search API CLI (`pplx`)](https://docs.perplexity.ai/docs/cli/overview), which uses API keys. This repository holds the documentation and issue tracker, not the CLI's source.
+
+## How to help a user
+
+If you're an agent helping someone with `perplexity`, first check their local state with `perplexity doctor` and `perplexity <command> --help`.
+Then see [Troubleshooting](docs/troubleshooting/troubleshooting.md) for errors, sign-in, and device problems, and [CLI commands](docs/reference/cli-commands.md) for exact flags and exit codes.
+
+## Start here
+
+- [README](README.md): What the CLI is, how to install it, a short quickstart, how to connect devices with `perplexity connect`, and when to use `perplexity` or `pplx`.
+- [Overview](docs/getting-started/overview.md): What the CLI does, where tools run, the three ways to talk to the agent, and how it fits with the web and desktop app.
+- [Quickstart](docs/getting-started/quickstart.md): Install, sign in, check access, and run a first interactive and headless session.
+- [Install and update](docs/getting-started/install-and-update.md): Supported platforms (macOS and Linux), the installer, PATH setup, signature checks, `perplexity update`, automatic updates, and uninstalling.
+- [Authentication](docs/getting-started/authentication.md): Who can use the CLI (Pro, Max, and Enterprise), signing in and out, the `/login` and `/logout` choices, headless and SSH sign-in, `PPLX_HOME` profiles, account access, and sign-in errors.
+- [Migrate from Claude Code and Codex](docs/getting-started/migrate-from-claude-and-codex.md): Concept mapping, `perplexity computer import`, and what needs changes.
+
+## Workflows
+
+- [Interactive terminal UI](docs/workflows/interactive-tui.md): Welcome screen, screen modes, keys, `!` shell lines, output presets, dictation, and images.
+- [Use cases](docs/workflows/use-cases.md): End-to-end workflows with the commands to run.
+
+## Harness
+
+- [How the harness works](docs/harness/how-it-works.md): What happens during a turn and what loads into the agent's context.
+- [Cloud vs. connected device](docs/harness/cloud-vs-device.md): Comparing Perplexity Cloud with a connected device, and when to use each.
+- [Devices](docs/harness/devices.md): Connecting and managing devices, choosing and switching devices, switch modes, and folders on another device.
+- [Sessions](docs/harness/sessions.md): Resuming, forking, side chats, incognito sessions, Projects, Teammates, outputs, attachments, and worktrees.
+
+## Extend
+
+- [Extension overview](docs/extend/overview.md): Choosing between instruction files, skills, plugins, connectors, credentials, and automations.
+- [Instruction files](docs/extend/instruction-files.md): Which `AGENTS.md` and user-level instruction files are read, and in what order.
+- [Skills](docs/extend/skills.md): Skill sources and ranking, authoring repository skills, and importing skills.
+- [Plugins](docs/extend/plugins.md): Plugin format, repository plugin marketplaces, and `/plugins`.
+- [Connectors and MCP](docs/extend/connectors-and-mcp.md): Managing connectors, adding custom remote MCP servers, and options for local MCP servers.
+- [Credentials](docs/extend/credentials.md): API credentials, environment variables, and secret files Computer can use in sessions.
+- [Hooks and compatibility](docs/extend/hooks-and-compatibility.md): Claude Code and Codex compatibility, and alternatives to hooks.
+- [Automations](docs/extend/automations.md): Scheduled automations, schedule formats, `/goal`, and `/ship`.
+
+## Automation
+
+- [Headless exec](docs/automation/headless-exec.md): `perplexity computer exec` for scripts and CI: flags, interactions, NDJSON events, and exit codes.
+
+## Reference
+
+- [CLI commands](docs/reference/cli-commands.md): Commands and common flags, `doctor`, `account status`, device commands, exit status, and error codes.
+- [Slash commands and shortcuts](docs/reference/slash-commands-and-shortcuts.md): Slash commands by category, keyboard shortcuts, and prompt syntax.
+- [Configuration](docs/reference/configuration.md): `config.toml` location and precedence, settings, and environment variables.
+- [Glossary](docs/reference/glossary.md): Terms used across the docs, and renamed or legacy names.
+
+## Security
+
+- [Privacy, security, and Enterprise](docs/security/privacy-and-enterprise.md): Trust boundaries, approvals, usage telemetry and how to turn it off, incognito sessions, local data, Enterprise controls, and billing.
+- [Security policy](SECURITY.md): How to report a vulnerability privately.
+
+## Troubleshooting
+
+- [Troubleshooting](docs/troubleshooting/troubleshooting.md): `perplexity doctor`, then symptoms and fixes for install, sign-in, devices, instructions and skills, attachments, the terminal, and headless runs.
