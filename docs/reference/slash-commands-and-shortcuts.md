@@ -47,7 +47,7 @@ Some commands appear only where they can work: `/teammates` when your account al
 | `/transcript` | | Page through this session in full |
 | `/find` | | Search this session's transcript. `/find <text>` jumps straight to it. |
 | `/earlier` | | Print the open session's earlier turns here, a page at a time |
-| `/diff` | | Show this session's reported changes, or its folder's Git diff. `/diff <scope>` opens on one scope: `session`, `turn`, `unstaged`, `staged`, `commit`, or `branch`. Git scopes need a device, not Cloud. |
+| `/diff` | | Show this session's reported changes, or its folder's Git diff. `/diff <scope>` opens on one scope: `session`, `turn`, `unstaged`, `staged`, `commit`, or `branch`. Git scopes need this device or a connected macOS or Linux device, not Cloud. |
 | `/files` | | Browse the session's folder's changed files (`m` toggles all files, `a` mentions `@path`). `/files <name>` filters. |
 | `/prs` | | Review this session's pull requests, with checks and review threads |
 | `/links` | `/link` | Open a saved chat or agent linked in this transcript. `/links <text>` filters. |

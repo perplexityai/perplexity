@@ -125,7 +125,7 @@ Attach files by dragging them onto the terminal, pasting a path on its own, past
 
 For larger files, use `/attach`: with no argument it lists files in this folder, and Space selects several. It takes up to 50 MiB per file and 200 MiB per batch. Backspace on an empty prompt removes the newest attachment.
 
-Type `@` to pick a text file from the session's folder on its device and include its contents, up to 256 KiB. For a Cloud session, use `/attach` instead.
+Type `@` to pick a text file from the session's folder on its device and include its contents, up to 256 KiB. For a Cloud session or a remote connected Windows device, use `/attach` instead (`@` works directly when running locally on Windows).
 
 ## Worktrees
 

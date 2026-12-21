@@ -6,8 +6,11 @@
 |---|---|---|
 | macOS | Apple Silicon (arm64), Intel (x86_64) | `install.sh` |
 | Linux | x86_64 (amd64), ARM64 (aarch64) | `install.sh` |
+| Windows | x86_64 (amd64), ARM64 | `install.ps1` |
 
-On an unsupported system, `install.sh` stops with "supported platforms: Linux amd64/arm64 and macOS amd64/arm64".
+On an unsupported system, `install.sh` stops with "supported platforms: Linux amd64/arm64 and macOS amd64/arm64", and `install.ps1` stops with "supported platforms: Windows amd64/arm64".
+
+On Windows, you can install, sign in, use the terminal UI and `perplexity computer exec`, run `perplexity update`, connect the device with `perplexity connect`, and open a web terminal from perplexity.ai. Windows Terminal is recommended for full color, Unicode, and inline figure support.
 
 ## Install on macOS and Linux
 
@@ -27,15 +30,33 @@ The installer:
 
 It doesn't sign you in or start a background service. It won't overwrite a `perplexity` command that another installation put in the same folder. It never prompts, so you can run it unattended in scripts and CI.
 
+## Install on Windows
+
+In PowerShell (not Command Prompt), run:
+
+```powershell
+irm https://releases.perplexity.ai/install.ps1 | iex
+```
+
+The installer works in Windows PowerShell 5.1 and PowerShell 7. It requires Windows 10 version 1809 or later, or Windows 11. The installer also needs `tar.exe` in `System32`.
+
+The installer:
+
+- Downloads the release for `windows-amd64` or `windows-arm64` and verifies its ECDSA P-256 release signature, then its size and SHA-256 checksum. If a check fails, it stops and nothing is installed.
+- Installs under `%LOCALAPPDATA%\perplexity\cli`, with `%LOCALAPPDATA%\perplexity\cli\current` pointing at the active version.
+- Makes `perplexity` available on your user `PATH`. See [PATH on Windows](#path-on-windows).
+
+Then open a new terminal and run `perplexity login`.
+
 ## Installer options
 
-Set these environment variables when you run `install.sh`:
+Set these environment variables when you run the installer:
 
 | Variable | Effect |
 |---|---|
-| `PERPLEXITY_NO_MODIFY_PATH=1` | Don't edit any shell startup file. Same as `--no-modify-path`. |
-| `PERPLEXITY_BIN_DIR` | Absolute path of the folder for the `perplexity` command, instead of `~/.local/bin`. The installer then leaves your `PATH` to you. |
-| `XDG_DATA_HOME` | Keeps versions under `$XDG_DATA_HOME/perplexity/cli`, instead of `~/.local/share/perplexity/cli` |
+| `PERPLEXITY_NO_MODIFY_PATH=1` | Don't edit any shell startup file (or your saved user `PATH` on Windows). Same as `--no-modify-path` on macOS and Linux. |
+| `PERPLEXITY_BIN_DIR` | Absolute path of the folder for the `perplexity` command, instead of `~/.local/bin` (macOS and Linux only). The installer then leaves your `PATH` to you. |
+| `XDG_DATA_HOME` | Keeps versions under `$XDG_DATA_HOME/perplexity/cli`, instead of `~/.local/share/perplexity/cli` (macOS and Linux only) |
 | `PERPLEXITY_ALLOW_DOWNGRADE=1` | Allow installing a version older than the one installed |
 
 ```sh
@@ -44,6 +65,14 @@ curl -fsSL https://releases.perplexity.ai/install.sh | sh -s -- --no-modify-path
 
 # Install the command into another folder
 curl -fsSL https://releases.perplexity.ai/install.sh | PERPLEXITY_BIN_DIR="$HOME/bin" sh
+```
+
+`install.ps1` reads `PERPLEXITY_NO_MODIFY_PATH` and `PERPLEXITY_ALLOW_DOWNGRADE` too:
+
+```powershell
+$env:PERPLEXITY_NO_MODIFY_PATH = "1"
+irm https://releases.perplexity.ai/install.ps1 | iex
+Remove-Item Env:PERPLEXITY_NO_MODIFY_PATH
 ```
 
 `PERPLEXITY_NO_MODIFY_PATH` and `CI` count as set unless they're empty, `0`, or `false`.
@@ -88,6 +117,21 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc   # bash
 To undo the installer's change, delete the block marked `# Added by the Perplexity CLI installer`, or the `perplexity.fish` file.
 
 Open a new terminal, then run `perplexity --version`. If an older version runs, another `perplexity` comes earlier on your `PATH`. Find it with `command -v perplexity`.
+
+### PATH on Windows
+
+`install.ps1` changes only your user `PATH`, never the machine `PATH`:
+
+- If `%USERPROFILE%\.local\bin` is already on your `PATH` and Windows allows symlinks (Developer Mode), it links `perplexity.exe` there.
+- Otherwise it adds `%LOCALAPPDATA%\perplexity\cli\current` to your user `PATH` and prints "Added to your user PATH: …".
+
+It also updates the `PATH` of the PowerShell window you ran it in. With `PERPLEXITY_NO_MODIFY_PATH` or `CI` set, on a managed installation, or outside an interactive session, it prints "Did not change your user PATH because …" and leaves your saved `PATH` alone. New terminals won't find `perplexity`; run it by its full path:
+
+```powershell
+& "$env:LOCALAPPDATA\perplexity\cli\current\perplexity.exe" login
+```
+
+If an older version runs, list every `perplexity` on your `PATH` with `Get-Command perplexity -All`.
 
 ## Update
 
@@ -139,13 +183,15 @@ The Perplexity desktop app updates itself. `perplexity update` doesn't change it
 
 There's no `uninstall` command. To remove the CLI by hand:
 
-1. Stop device connections, forget every saved connection, and sign the CLI out of your Perplexity account. This interrupts running work, so it asks first; add `--yes` to skip the question. The Perplexity desktop app isn't affected. If `perplexity account status` still shows you signed in (for example on a managed device, or with `PERPLEXITY_CLI_CREDENTIAL_STORE=keychain`), run `perplexity logout --account-only` to clear the saved sign-in, including from the OS credential store.
+1. Stop device connections, forget every saved connection, and sign the CLI out of your Perplexity account. This interrupts running work, so it asks first; add `--yes` to skip the question. The Perplexity desktop app isn't affected. If `perplexity account status` still shows you signed in (for example on a managed device, or with `PERPLEXITY_CLI_CREDENTIAL_STORE=keychain`), run `perplexity logout --account-only` to clear the saved sign-in, including from the OS credential store. On Windows, run `perplexity device reset` from the session that started `perplexity connect`, and close every Perplexity CLI window first. Don't continue if `device reset` errors.
 
    ```sh
    perplexity device reset
    ```
 
-2. Remove the installed versions. Remove the command link only if it points to this installation:
+2. Remove the command link and the installed versions.
+
+   On macOS and Linux, the link is removed only if it points to this installation:
 
    ```sh
    cli="${XDG_DATA_HOME:-$HOME/.local/share}/perplexity/cli"
@@ -156,6 +202,23 @@ There's no `uninstall` command. To remove the CLI by hand:
 
    Then delete the block marked `# Added by the Perplexity CLI installer` from your shell's startup file, or `~/.config/fish/conf.d/perplexity.fish`.
 
-3. Optional: delete local CLI data by removing `~/.perplexity` (or `$PPLX_HOME/.perplexity` for a separate profile). Back up anything you want to keep, including `AGENTS.md`, settings, and uncommitted work in worktrees.
+   On Windows, in PowerShell, the link is removed only if it points to this installation:
+
+   ```powershell
+   $link = "$env:USERPROFILE\.local\bin\perplexity.exe"
+   $item = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+   if ($item.LinkType -eq 'SymbolicLink' -and "$($item.Target)" -ieq "$env:LOCALAPPDATA\perplexity\cli\current\perplexity.exe") { Remove-Item -LiteralPath $link }
+   Remove-Item -LiteralPath "$env:LOCALAPPDATA\perplexity\cli" -Recurse -Force
+   ```
+
+   If files are still in use, stop remaining CLI processes from this installation and retry:
+
+   ```powershell
+   Get-Process perplexity -ErrorAction SilentlyContinue | Where-Object Path -like "$env:LOCALAPPDATA\perplexity\cli\*" | Stop-Process
+   ```
+
+   Then, if the installer added `%LOCALAPPDATA%\perplexity\cli\current` to your user `PATH`, remove it: search the Start menu for "Edit environment variables for your account", select `Path`, and delete that entry.
+
+3. Optional: delete local CLI data by removing `~/.perplexity` (`%USERPROFILE%\.perplexity` on Windows, or `$PPLX_HOME/.perplexity` for a separate profile). Back up anything you want to keep, including `AGENTS.md`, settings, and uncommitted work in worktrees.
 
 Your sessions, Projects, skills, and other account data stay in your Perplexity account.

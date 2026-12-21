@@ -12,7 +12,7 @@ Then see [Troubleshooting](docs/troubleshooting/troubleshooting.md) for errors, 
 - [README](README.md): What the CLI is, how to install it, a short quickstart, how to connect devices with `perplexity connect`, and when to use `perplexity` or `pplx`.
 - [Overview](docs/getting-started/overview.md): What the CLI does, where tools run, the three ways to talk to the agent, and how it fits with the web and desktop app.
 - [Quickstart](docs/getting-started/quickstart.md): Install, sign in, check access, and run a first interactive and headless session.
-- [Install and update](docs/getting-started/install-and-update.md): Supported platforms (macOS and Linux), the installer, PATH setup, signature checks, `perplexity update`, automatic updates, and uninstalling.
+- [Install and update](docs/getting-started/install-and-update.md): Supported platforms (macOS, Linux, and Windows), Windows notes, the installers, PATH setup, signature checks, `perplexity update`, automatic updates, and uninstalling.
 - [Authentication](docs/getting-started/authentication.md): Who can use the CLI (Pro, Max, and Enterprise), signing in and out, the `/login` and `/logout` choices, headless and SSH sign-in, `PPLX_HOME` profiles, account access, and sign-in errors.
 - [Migrate from Claude Code and Codex](docs/getting-started/migrate-from-claude-and-codex.md): Concept mapping, `perplexity computer import`, and what needs changes.
 

@@ -181,9 +181,9 @@ Starts an interactive session. It needs a terminal on stdin; for scripts, use [`
 | `--attach FILE` | Attach a file to the first prompt. Repeatable. |
 | `--device DEVICE` | Pick `here`, `cloud`, or a device name or ID. See [`defaults.device`](configuration.md#defaults). |
 | `-C, --cwd DIR` | Folder the session works in. Defaults to the current folder. |
-| `--add-dir DIR` | Another folder the session can access. Repeatable, up to 10. Connected devices only. |
+| `--add-dir DIR` | Another folder the session can access. Repeatable, up to 10. Connected devices only, and not remote Windows devices. |
 | `--worktree[=NAME]` | Start the new session in a Git worktree on this device, on branch `worktree/NAME`: an existing one by name, or a new one |
-| `--allow-home` | Start in a home or root folder without asking to trust it |
+| `--allow-home` | Start in a home or root folder without asking to trust it. Also required with `-C` when targeting a remote Windows device. |
 | `--resume [SESSION]` | Resume a session by ID, link, or `last`. Without a value, pick from a list. |
 | `--fork SESSION` | Start a new session from a copy of SESSION's history |
 | `--side SESSION` | Ask in a new side chat of SESSION |

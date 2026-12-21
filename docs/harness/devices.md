@@ -27,7 +27,7 @@ In the terminal UI, `/login` and its **Just connect this device** choice does th
 perplexity connect --name build-server -C /srv/app
 ```
 
-`perplexity connect` works on macOS and Linux. You can open a web terminal for a connected device from a session on perplexity.ai.
+`perplexity connect` works on macOS, Linux, and Windows. You can open a web terminal for a connected device from a session on perplexity.ai.
 
 ## Manage connections
 
@@ -66,12 +66,22 @@ From a device where you're signed in, you can install, sign in, and connect Perp
 | `--concurrency N` | Hosts to set up in parallel (default 4, up to 16) |
 | `--events` | Stream NDJSON progress events on standard output |
 
+On Windows SSH hosts, OpenSSH terminates background processes when the SSH session closes, so pass `--no-connect` (then run `perplexity connect` from a Windows terminal or RDP session) or `--install-only`.
+
 ## Enroll a device with a token
 
 `perplexity device enroll` signs this device in with an enrollment token read from standard input. Enrollment tokens are for managed rollouts: your organization's admin issues them, so you don't create one yourself.
 
+On macOS and Linux:
+
 ```sh
 perplexity device enroll < enrollment-token.txt
+```
+
+On Windows, in PowerShell:
+
+```powershell
+Get-Content -LiteralPath .\enrollment-token.txt -Raw | perplexity device enroll
 ```
 
 The token is single-use and is never accepted as an argument, so it doesn't end up in your shell history or process list. The enrollment names the connection, which then connects as `perplexity device connect` does; `perplexity device restore` brings it back after a reboot. A rejected token fails with `enrollment_rejected` (exit status `4`).
@@ -109,6 +119,7 @@ When `--device` names another device, `-C` and `--add-dir` refer to folders on t
 - Use absolute paths on that device. Paths with `.` or `..` segments are refused.
 - A missing folder fails with exit status `2`.
 - Without `-C`, the session starts in the folder that device last used.
+- A Windows device takes `-C` but not `--add-dir`. The CLI can't check a Windows folder before the session starts, so pass `--allow-home` with an absolute path, for example `perplexity computer --device pc -C 'C:\src\app' --allow-home`. If the device has no saved folder, `-C` is required.
 
 ### Home and root folders
 

@@ -6,7 +6,7 @@ The Perplexity CLI reads its settings from command-line flags, environment varia
 
 | Item | Location |
 |---|---|
-| Default | `~/.perplexity/computer/config.toml` |
+| Default | `~/.perplexity/computer/config.toml` (on Windows, `%USERPROFILE%\.perplexity\computer\config.toml`) |
 | With `PPLX_HOME` set | `$PPLX_HOME/.perplexity/computer/config.toml` |
 | With `PERPLEXITY_CLI_CONFIG` set | The file that variable names |
 

@@ -12,13 +12,21 @@ This repository holds the CLI's documentation and issue tracker. It doesn't cont
 
 ## Install
 
-The CLI runs on macOS (Apple silicon and Intel) and Linux (x86_64 and ARM64). You need a Perplexity Pro, Max, or Enterprise account with access to Computer.
+The CLI runs on macOS (Apple silicon and Intel), Linux (x86_64 and ARM64), and Windows (x86_64 and ARM64). You need a Perplexity Pro, Max, or Enterprise account with access to Computer.
+
+macOS and Linux:
 
 ```sh
 curl -fsSL https://releases.perplexity.ai/install.sh | sh
 ```
 
-If `~/.local/bin` isn't on your `PATH`, the installer adds it to your shell's startup file (pass `--no-modify-path` or set `PERPLEXITY_NO_MODIFY_PATH=1` to skip that). Open a new terminal, then run `perplexity --version`. While a device connection runs in the background, the CLI checks for a new release about once an hour and installs it; turn that off with `perplexity update --auto-update off`. See [Install and update](docs/getting-started/install-and-update.md) for supported platforms, PATH setup, updates, and removal.
+Windows, in PowerShell:
+
+```powershell
+irm https://releases.perplexity.ai/install.ps1 | iex
+```
+
+If `~/.local/bin` isn't on your `PATH`, the macOS and Linux installer adds it to your shell's startup file (pass `--no-modify-path` or set `PERPLEXITY_NO_MODIFY_PATH=1` to skip that), and the Windows installer adds the CLI to your user `PATH`. Open a new terminal, then run `perplexity --version`. While a device connection runs in the background, the CLI checks for a new release about once an hour and installs it; turn that off with `perplexity update --auto-update off`. See [Install and update](docs/getting-started/install-and-update.md) for supported platforms, Windows notes, PATH setup, updates, and removal.
 
 ## Quickstart
 

@@ -1,11 +1,19 @@
 # Quickstart
 
-You need a Perplexity Pro, Max, or Enterprise account with [access to the Perplexity CLI](authentication.md#account-access) and a [supported macOS or Linux system](install-and-update.md#supported-platforms).
+You need a Perplexity Pro, Max, or Enterprise account with [access to the Perplexity CLI](authentication.md#account-access), and a computer running a [supported version](install-and-update.md#supported-platforms) of macOS, Linux, or Windows.
 
 ## Install
 
+On macOS and Linux:
+
 ```sh
 curl -fsSL https://releases.perplexity.ai/install.sh | sh
+```
+
+On Windows, in PowerShell:
+
+```powershell
+irm https://releases.perplexity.ai/install.ps1 | iex
 ```
 
 Open a new terminal so it picks up the updated `PATH`.
@@ -16,7 +24,7 @@ Check the install:
 perplexity --version
 ```
 
-If the command isn't found, run the `export PATH=…` line the installer printed, or see [PATH setup](install-and-update.md#path-setup).
+If the command isn't found, run the `export PATH=…` line the installer printed, or see [PATH setup](install-and-update.md#path-setup) (on Windows, [PATH on Windows](install-and-update.md#path-on-windows)).
 
 ## Open the terminal UI and sign in
 

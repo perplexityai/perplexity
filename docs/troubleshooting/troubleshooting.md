@@ -22,12 +22,14 @@ The report omits tokens and keys and shortens emails and the home directory, but
 | Symptom | Fix |
 |---|---|
 | `perplexity: command not found` right after installing | Open a new terminal, or run the `export PATH=…` line the installer printed. The installer adds `~/.local/bin` to your shell's startup file only at an interactive terminal, without `--no-modify-path`, `PERPLEXITY_NO_MODIFY_PATH`, `CI`, or `PERPLEXITY_BIN_DIR`, and for shells it knows. Otherwise add it yourself. See [PATH setup](../getting-started/install-and-update.md#path-setup) |
+| `perplexity` isn't recognized on Windows | Open a new PowerShell window. If the installer said "Did not change your user PATH", run `& "$env:LOCALAPPDATA\perplexity\cli\current\perplexity.exe"` directly or add that folder to your user `PATH`. See [PATH on Windows](../getting-started/install-and-update.md#path-on-windows) |
 | You don't want the installer to edit your shell startup file | Pass `--no-modify-path` or set `PERPLEXITY_NO_MODIFY_PATH=1`. To undo an earlier change, delete the block marked `# Added by the Perplexity CLI installer`. See [PATH setup](../getting-started/install-and-update.md#path-setup) |
 | "release signature verification failed" or "bundle checksum mismatch" | The download didn't match Perplexity's signed release, and nothing was installed. Retry on a network you trust; if a proxy rewrites downloads, allow `releases.perplexity.ai` through unchanged |
+| "downloaded dotslash.exe\|rg.exe\|perplexity.exe failed its version check; …" | Check that you're on Windows 10 version 1809 or later (or Windows 11), and check whether endpoint security or app controls blocked the executable. Then rerun `install.ps1` |
 | The installer says a tool is missing | Install it and rerun. See [Install and update](../getting-started/install-and-update.md) |
 | The installer refuses to replace `perplexity` | Another installation owns that command. Remove it, or set `PERPLEXITY_BIN_DIR` to another folder |
 | The installer won't install an older version | Set `PERPLEXITY_ALLOW_DOWNGRADE=1` |
-| An older version keeps running | Another `perplexity` comes first on your `PATH`. Find it with `command -v perplexity` |
+| An older version keeps running | Another `perplexity` comes first on your `PATH`. Find it with `command -v perplexity`, or `Get-Command perplexity -All` on Windows |
 | `perplexity update` exits nonzero after installing | Some connections were busy. Run it again later, or use `perplexity update --force` to interrupt their work |
 | `update_required`, exit 8 | This version is no longer served. Run `perplexity update`; retrying won't help |
 | Commands print `Perplexity … is available: run "perplexity update".` | Your version is older than the oldest recommended release, or was withdrawn. Run `perplexity update` |
@@ -64,7 +66,7 @@ For other sign-in errors, see [Sign-in errors](../getting-started/authentication
 | The device is signed in to the wrong account | Run `perplexity logout`, sign in to the right account with `perplexity login`, then run `perplexity connect` |
 | Computer won't switch to a device | Check the device's switch mode with `perplexity device status` (add `--id ID` for another connection) or in Settings > Devices on the web. Change it with `perplexity device edit --switch-mode automatic`, `ask`, or `never`, or switch yourself with `/devices`. See [Device switch modes](../harness/devices.md#device-switch-modes) |
 | Files are missing after switching devices | Switching doesn't move files or processes. Commit and push, or ask Computer to copy the files |
-| `-C` or `--add-dir` is refused for another device | Use absolute paths on that device. See [Folders on another device](../harness/devices.md#folders-on-another-device) |
+| `-C` or `--add-dir` is refused for another device | Use absolute paths on that device. On a remote Windows device, pass `--allow-home` with `-C` (`--add-dir` isn't supported). See [Folders on another device](../harness/devices.md#folders-on-another-device) |
 | A Cloud session can't reach an internal service | Cloud sessions use your organization's Cloud network policy. Run the session on a device that can reach the service |
 | `--worktree` is refused | `--worktree` works only for a new session on this device. In a session, `/worktree` also works on connected macOS and Linux devices |
 | "Start in your home folder?" ignores your keys | The card answers only Enter. Pick an option with `↑`/`↓` or `1`–`4`, then press Enter. See [Home and root folders](../harness/devices.md#home-and-root-folders) |

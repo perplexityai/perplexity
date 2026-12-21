@@ -1,6 +1,6 @@
 # Perplexity CLI overview
 
-The Perplexity CLI (`perplexity`) brings Perplexity Computer to your terminal. It runs on macOS and Linux. You need a Perplexity Pro, Max, or Enterprise account with access to Computer. Use the CLI to work with Computer in a terminal UI, run sessions from scripts and CI, let Computer's tools work on your own devices, and manage the Projects, skills, connectors, and automations you use on the web.
+The Perplexity CLI (`perplexity`) brings Perplexity Computer to your terminal. It runs on macOS, Linux, and Windows, and works with Perplexity Pro, Max, and Enterprise accounts that have access to Computer. Use it to work with Computer in a terminal UI, run sessions from scripts and CI, let Computer's tools work on your own devices, and manage the Projects, skills, connectors, and automations you use on the web.
 
 ## What the CLI does
 

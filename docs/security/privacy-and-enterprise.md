@@ -52,7 +52,7 @@ Start an incognito session with `perplexity computer --incognito`, `perplexity c
 | Saved session outputs | `assets.folder` (default: Downloads) | `assets.save = "ask"` (default) or `"auto"` |
 | Settings | `~/.perplexity/computer/config.toml` | [Configuration](../reference/configuration.md) |
 
-For an OS credential store instead of the default account sign-in file, set `PERPLEXITY_CLI_CREDENTIAL_STORE=keychain`. The CLI uses Keychain on macOS and Secret Service on Linux. On macOS, sign in again after switching.
+For an OS credential store instead of the default account sign-in file, set `PERPLEXITY_CLI_CREDENTIAL_STORE=keychain`. The CLI uses Keychain on macOS, Secret Service on Linux, or Credential Manager on Windows. On macOS, sign in again after switching.
 
 On a shared computer, set `shared_host = true`. Notifications, prompt history, and local transcript saving then default to off.
 
