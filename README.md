@@ -10,6 +10,9 @@ The Perplexity CLI (`perplexity`) starts, follows, and steers Perplexity Compute
 
 This repository holds the CLI's documentation and issue tracker. It doesn't contain the CLI's source code.
 
+> [!NOTE]
+> **Holiday promo (through January 2, 2027, 11:59 PM PT):** Perplexity is offering 100,000 bonus credits for the Perplexity CLI and desktop apps ([announcement](https://x.com/AravSrinivas/status/2136138812992725162)). Existing customers can check [Usage and credits](https://www.perplexity.ai/account/usage) (under **Free usage > Perplexity for Engineering**) to confirm they have the credits.
+
 ## Install
 
 The CLI runs on macOS (Apple silicon and Intel), Linux (x86_64 and ARM64), and Windows (x86_64 and ARM64). You need a Perplexity Pro, Max, or Enterprise account with access to Computer.
