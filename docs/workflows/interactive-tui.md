@@ -85,5 +85,6 @@ GNU screen, mosh, and tmux without passthrough show text only.
 ## Next steps
 
 - [Use cases](use-cases.md)
+- [Managed GPU](../harness/gpu.md)
 - [Slash commands and shortcuts](../reference/slash-commands-and-shortcuts.md)
 - [Configuration](../reference/configuration.md)

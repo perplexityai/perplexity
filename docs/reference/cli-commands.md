@@ -17,6 +17,7 @@ perplexity [GLOBAL OPTIONS] [COMMAND]
 └── computer
     ├── exec
     ├── usage | models | skills | status
+    ├── gpu            status | enable | cap
     ├── projects       list | create | auto | files
     ├── automations    list | show | run | pause | resume | delete | create | edit
     ├── credentials    list | show | revoke | edit | add | add-env | add-file | rotate
@@ -45,7 +46,7 @@ On a network that blocks `www.perplexity.ai`, see [Authentication](../getting-st
 
 ### Confirmations
 
-A command that asks before acting takes `-y` (`--yes`). When it can't ask (with `--json`, `--non-interactive`, or no terminal), it refuses without `-y` (exit 5). One exception: for compatibility, `device reset --json` without `--non-interactive` resets without asking, so always pass `--yes` explicitly in scripts. Commands that take `-y` include `session stop`, `session archive`, `session delete`, `device reset`, `automations create`, `edit`, and `delete`, `connectors disconnect` and `delete`, `credentials revoke`, and `import`.
+A command that asks before acting takes `-y` (`--yes`). When it can't ask (with `--json`, `--non-interactive`, or no terminal), it refuses without `-y` (exit 5). One exception: for compatibility, `device reset --json` without `--non-interactive` resets without asking, so always pass `--yes` explicitly in scripts. Commands that take `-y` include `session stop`, `session archive`, `session delete`, `device reset`, `automations create`, `edit`, and `delete`, `connectors disconnect` and `delete`, `credentials revoke`, `import`, `computer gpu cap`, and `computer exec --gpu`. `computer gpu enable` also asks, but takes only `--yes`. Both `computer gpu enable` and `computer gpu cap` refuse in CI or from a coding agent even with `--yes`.
 
 ## `perplexity`
 
@@ -114,6 +115,7 @@ Checks this device's setup and prints a report: the release, both sign-ins, the 
 | This device's connection | `perplexity device status` |
 | This device's saved sign-in | `perplexity login --status` |
 | Credit balance | `perplexity computer usage` |
+| Managed GPU state, spend, and spend cap | `perplexity computer gpu status` |
 
 ## `perplexity device`
 
@@ -215,6 +217,18 @@ Runs one prompt without the terminal UI and prints the answer. It takes the sess
 | `perplexity computer usage` | Credit balance |
 | `perplexity computer models [--efforts]` | Models and modes for new sessions, and each one's reasoning efforts |
 | `perplexity computer skills` | The skills you can use. See [Skills](../extend/skills.md). |
+
+### `perplexity computer gpu`
+
+Manages the GPU that Cloud sessions can use. See [Managed GPU](../harness/gpu.md).
+
+| Command | Description |
+|---|---|
+| `gpu status` | Whether a new Cloud session can use the GPU, with its state, your credits, spend cap, active runs, and time limit |
+| `gpu enable --cap USD` | Turn the GPU on and set its spend cap. If it's already on, only the cap changes. Asks first unless you pass `--yes`. |
+| `gpu cap USD` | Replace the spend cap. Asks first unless you pass `-y` or `--yes`. |
+
+USD is a whole number of US dollars from 1 to 5000. `gpu enable` and `gpu cap` don't run in CI, from a coding agent, or as a command Computer runs. All three take `--json`.
 
 ### `perplexity computer projects`
 

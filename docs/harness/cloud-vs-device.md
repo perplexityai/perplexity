@@ -43,6 +43,7 @@ To connect, manage, and switch devices, see [Devices](devices.md).
 | `@file` references | Use `/attach` instead | Text files in the session's folder on its device |
 | `/terminal` | Not supported | A shell on the device |
 | Background processes | Killed when their command exits, unless detached | Same |
+| [Managed GPU](gpu.md) | Available to eligible accounts, once you turn it on | Not available |
 
 To keep a background process running after its command ends on a device or in Cloud, start it in its own process group:
 

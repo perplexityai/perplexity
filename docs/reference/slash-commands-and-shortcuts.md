@@ -94,7 +94,8 @@ Verbose levels:
 | `/logout` | | Sign out of your account, this device, or both. See [Sign out](../getting-started/authentication.md#sign-out). |
 | `/status` | | Account, device, and session. `/status print` puts it in the scrollback. |
 | `/doctor` | | Check this device's setup: release, sign-ins, connection, `config.toml`, terminal, and network. `/doctor print` puts the report in the scrollback. |
-| `/usage` | | The credits this session has used and your account's balance. `/usage print` puts them in the scrollback. |
+| `/usage` | | The credits this session has used and your account's balance, plus GPU spend once the [managed GPU](../harness/gpu.md) is on. `/usage print` puts them in the scrollback. |
+| `/gpu` | | Turn on the managed GPU or change its spend cap. See [Managed GPU](../harness/gpu.md). |
 | `/messages` | `/message` | Past bubble replies, hints, notices, and warnings from this run. `/messages <text>` filters. |
 | `/warnings` | `/warning` | Warnings, errors, and connection notices from this run. `/warnings <text>` filters. |
 | `/config` | `/settings` | Settings saved in `config.toml`: opening screen, theme, screen mode, steps, step detail, shortcuts, model, effort, and more. See [Configuration](configuration.md). |

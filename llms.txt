@@ -27,6 +27,7 @@ Then see [Troubleshooting](docs/troubleshooting/troubleshooting.md) for errors, 
 - [Cloud vs. connected device](docs/harness/cloud-vs-device.md): Comparing Perplexity Cloud with a connected device, and when to use each.
 - [Devices](docs/harness/devices.md): Connecting and managing devices, choosing and switching devices, switch modes, and folders on another device.
 - [Sessions](docs/harness/sessions.md): Resuming, forking, side chats, incognito sessions, Projects, Teammates, outputs, attachments, and worktrees.
+- [Managed GPU](docs/harness/gpu.md): Turning on the GPU for Cloud sessions, its spend cap, `exec --gpu`, and approving Computer's request to add one.
 
 ## Extend
 

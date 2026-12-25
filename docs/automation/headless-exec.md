@@ -39,6 +39,7 @@ Use the same [devices and session folders](../harness/devices.md#choose-a-device
 | `--no-mark-viewed` | Leave the finished session unread |
 | `--resume SESSION` | Send the prompt as a follow-up in an existing session, by ID, link, or `last` |
 | `--fork SESSION` / `--side SESSION` | Start from a copy of SESSION's history, or ask in a side chat of SESSION |
+| `--gpu` / `--no-gpu` | Start a new Cloud session with the [managed GPU](../harness/gpu.md#start-a-session-with-the-gpu), or without it (the default). `--gpu` needs `--device cloud` unless Cloud is your default device, and asks first unless you pass `-y` or `--yes`. |
 | `--model`, `--effort`, `--skill`, `--project`, `--no-project`, `--incognito` | As for [`perplexity computer`](../reference/cli-commands.md#perplexity-computer) |
 
 A resumed session keeps its model and incognito setting, so `--resume` doesn't take new-session options such as `--model` or `--device`.
@@ -75,6 +76,8 @@ Some sessions stop to ask for approval, a connector sign-in, or an answer. `--on
 
 To answer a question that accepts a text reply, use `perplexity computer exec --resume SESSION "your answer"`. For a masked answer, pass the reply on standard input to `perplexity computer exec --resume SESSION -`, not as a command-line argument. Use the web or the interactive CLI for forms with several questions.
 
+`exec` can't approve Computer's request to add a GPU. Approve it on the web or in the terminal UI, or start a new session with `--gpu`.
+
 ## Stop a run
 
 | How | Exit status |
@@ -82,6 +85,8 @@ To answer a question that accepts a text reply, use `perplexity computer exec --
 | `--timeout DURATION` passes | 124 |
 | Ctrl-C (SIGINT) | 130. Press it again to stop waiting for the server. |
 | SIGHUP, SIGQUIT, SIGTERM | 129, 131, 143 |
+
+Stopping a run doesn't stop a GPU job that's already running. See [GPU jobs keep running](../harness/gpu.md#gpu-jobs-keep-running).
 
 On a timeout or Ctrl-C, the CLI asks the server to stop the turn. With `--json`, a confirmed stop emits `turn.cancelled`. Without that event, check whether the session is still running before you retry.
 

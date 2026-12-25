@@ -114,6 +114,7 @@ CLI sessions use Computer credits on your Perplexity account, the same as Comput
 | One session's usage | `perplexity computer session usage SESSION` |
 | An automation's runs and credits | `/automations` |
 | One `exec` run | `perplexity computer exec --json --usage "Your prompt"` (reports a `turn.usage` event after the turn) |
+| [Managed GPU](../harness/gpu.md) spend and spend cap | `perplexity computer gpu status` |
 
 For Enterprise organizations, each seat includes a monthly credit allocation, usage-based billing is off until an admin sets it up, and admins can set usage limits for groups or members ([Computer for Enterprise](https://www.perplexity.ai/help-center/en/articles/13901210-computer-for-enterprise)). For ways to spend fewer credits, see [How to reduce credit usage in Computer and Teammates](https://www.perplexity.ai/help-center/en/articles/2026120201-how-to-reduce-credit-usage-in-computer-and-teammates).
 

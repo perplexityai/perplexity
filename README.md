@@ -110,6 +110,7 @@ How Computer works:
 - [Cloud vs. connected device](docs/harness/cloud-vs-device.md): where tools run and what changes between the two
 - [Devices](docs/harness/devices.md): `perplexity connect`, `perplexity device`, `/devices`, and switch modes
 - [Sessions](docs/harness/sessions.md): resume, fork, side chats, incognito, Projects, Teammates, and files
+- [Managed GPU](docs/harness/gpu.md): turn on the GPU for Cloud sessions and set its spend cap
 
 Customize and extend:
 
